@@ -1,0 +1,205 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "JURA WLAN (nur lesend)",
+        "description": "IP-Adresse der Maschine eintragen (im Router fix vergeben). Für eine bestehende Kopplung aus der jura-connect-CLI Verbindungs-ID und Auth-Hash ausfüllen, sonst beide Felder leer lassen und im nächsten Schritt an der Maschine koppeln. Die J.O.E.-App vorher schließen.",
+        "data": {
+          "name": "Name",
+          "host": "IP-Adresse",
+          "machine_type": "Maschinentyp (EF-Code)",
+          "conn_id": "Verbindungs-ID (optional)",
+          "auth_hash": "Auth-Hash (optional)"
+        },
+        "data_description": {
+          "machine_type": "Zum Beispiel EF545 für eine Z10. Die jura-connect-CLI listet alle Codes mit `jura-connect machine-types`."
+        }
+      },
+      "pair": {
+        "title": "An der Maschine koppeln",
+        "description": "J.O.E.-App schließen, dann auf Senden klicken. Zeigt die Maschine „Verbinden“, innerhalb von 60 Sekunden mit OK bestätigen. Manche Maschinen nehmen die Kopplung auch ohne Abfrage an."
+      }
+    },
+    "error": {
+      "cannot_connect": "Maschine nicht erreichbar oder belegt (App offen?). In ein paar Minuten nochmal versuchen.",
+      "invalid_auth": "Die Maschine kennt diese Kopplung nicht (mehr). Felder leer lassen und neu koppeln.",
+      "pair_failed": "Kopplung nicht bestätigt oder abgelehnt. App schließen, kurz warten, nochmal versuchen.",
+      "unknown_machine_type": "Unbekannter EF-Code. `jura-connect machine-types` listet die unterstützten Codes."
+    },
+    "abort": {
+      "already_configured": "Diese Maschine ist schon eingerichtet.",
+      "reauth_successful": "Neu gekoppelt."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "cleaning": {
+        "name": "Reinigen",
+        "state_attributes": {
+          "raw_value": {
+            "name": "Rohwert"
+          },
+          "displayed": {
+            "name": "Angezeigt"
+          }
+        }
+      },
+      "filter": {
+        "name": "Filter",
+        "state_attributes": {
+          "raw_value": {
+            "name": "Rohwert"
+          },
+          "displayed": {
+            "name": "Angezeigt"
+          }
+        }
+      },
+      "descale": {
+        "name": "Entkalken",
+        "state_attributes": {
+          "raw_value": {
+            "name": "Rohwert"
+          },
+          "displayed": {
+            "name": "Angezeigt"
+          }
+        }
+      },
+      "count_cleaning": {
+        "name": "Anzahl Reinigungen"
+      },
+      "count_filter_change": {
+        "name": "Anzahl Filterwechsel"
+      },
+      "count_descale": {
+        "name": "Anzahl Entkalkungen"
+      },
+      "count_cappu_clean": {
+        "name": "Anzahl Milchsystem-Reinigungen"
+      },
+      "count_cappu_rinse": {
+        "name": "Anzahl Milchsystem-Spülungen"
+      },
+      "count_coffee_rinse": {
+        "name": "Anzahl Kaffee-Spülungen"
+      },
+      "brews_total": {
+        "name": "Bezüge gesamt"
+      },
+      "messages": {
+        "name": "Meldungen",
+        "state": {
+          "ok": "OK",
+          "maintenance_due": "Wartung fällig",
+          "error": "Fehler"
+        },
+        "state_attributes": {
+          "errors": {
+            "name": "Fehler"
+          },
+          "maintenance": {
+            "name": "Wartung"
+          },
+          "info": {
+            "name": "Info"
+          },
+          "status_bits": {
+            "name": "Statusbits"
+          }
+        }
+      },
+      "last_success": {
+        "name": "Letzte erfolgreiche Abfrage",
+        "state_attributes": {
+          "last_attempt": {
+            "name": "Letzter Versuch"
+          },
+          "last_error": {
+            "name": "Letzter Fehler"
+          }
+        }
+      },
+      "brews_espresso": {
+        "name": "Bezüge Espresso"
+      },
+      "brews_coffee": {
+        "name": "Bezüge Kaffee"
+      },
+      "brews_cappuccino": {
+        "name": "Bezüge Cappuccino"
+      },
+      "brews_milkcoffee": {
+        "name": "Bezüge Milchkaffee"
+      },
+      "brews_espresso_macchiato": {
+        "name": "Bezüge Espresso Macchiato"
+      },
+      "brews_latte_macchiato": {
+        "name": "Bezüge Latte Macchiato"
+      },
+      "brews_milk_foam": {
+        "name": "Bezüge Milchschaum"
+      },
+      "brews_milk": {
+        "name": "Bezüge Milch"
+      },
+      "brews_pot": {
+        "name": "Bezüge Kanne"
+      },
+      "brews_hotwater_portion": {
+        "name": "Bezüge Heißwasser"
+      },
+      "brews_powderproduct": {
+        "name": "Bezüge Pulverkaffee"
+      },
+      "brews_2_espressi": {
+        "name": "Bezüge 2 Espressi"
+      },
+      "brews_2_coffee": {
+        "name": "Bezüge 2 Kaffee"
+      },
+      "brews_cafe_barista": {
+        "name": "Bezüge Caffè Barista"
+      },
+      "brews_barista_lungo": {
+        "name": "Bezüge Lungo Barista"
+      },
+      "brews_cortado": {
+        "name": "Bezüge Cortado"
+      },
+      "brews_hotwater_portion_green_tea": {
+        "name": "Bezüge Heißwasser Grüntee"
+      },
+      "brews_flat_white": {
+        "name": "Bezüge Flat White"
+      },
+      "brews_espresso_doppio": {
+        "name": "Bezüge Espresso Doppio"
+      },
+      "brews_2_cafe_barista": {
+        "name": "Bezüge 2 Caffè Barista"
+      },
+      "brews_2_barista_lungo": {
+        "name": "Bezüge 2 Lungo Barista"
+      }
+    },
+    "binary_sensor": {
+      "coffee_ready": {
+        "name": "Kaffeebereit"
+      },
+      "energy_save": {
+        "name": "Energiesparen"
+      },
+      "filter_active": {
+        "name": "Filter aktiv"
+      },
+      "error": {
+        "name": "Fehler"
+      },
+      "maintenance_due": {
+        "name": "Wartung fällig"
+      }
+    }
+  }
+}

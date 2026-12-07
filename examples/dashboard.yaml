@@ -1,0 +1,143 @@
+# Example dashboard for the jura_wifi integration (only built-in cards).
+# Entity ids assume a device named "JURA"; adjust them to yours.
+# Add it via Settings > Dashboards > Add dashboard > New dashboard from scratch,
+# then open the raw configuration editor and paste this file.
+title: Coffee machine
+views:
+  - title: Coffee machine
+    path: coffee
+    icon: mdi:coffee-maker
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Maintenance
+            icon: mdi:wrench-clock
+          - type: gauge
+            entity: sensor.jura_cleaning
+            name: Cleaning
+            min: 0
+            max: 100
+          - type: gauge
+            entity: sensor.jura_filter
+            name: Filter
+            min: 0
+            max: 100
+          - type: tile
+            entity: sensor.jura_descaling
+            name: Descaling
+            grid_options:
+              columns: 12
+          - type: heading
+            heading: Status
+            heading_style: subtitle
+          - type: tile
+            entity: sensor.jura_messages
+            name: Messages
+          - type: tile
+            entity: binary_sensor.jura_coffee_ready
+            name: Coffee ready
+          - type: tile
+            entity: binary_sensor.jura_maintenance_due
+            name: Maintenance due
+          - type: tile
+            entity: binary_sensor.jura_error
+            name: Error
+          - type: tile
+            entity: binary_sensor.jura_filter_active
+            name: Filter active
+          - type: tile
+            entity: binary_sensor.jura_energy_saving
+            name: Energy saving
+          - type: tile
+            entity: sensor.jura_last_successful_poll
+            name: Last successful poll
+            grid_options:
+              columns: 12
+      - type: grid
+        cards:
+          - type: heading
+            heading: Drinks
+            icon: mdi:coffee
+          - type: tile
+            entity: sensor.jura_total_brews
+            name: Total brews
+            grid_options:
+              columns: 12
+          - type: markdown
+            title: Top drinks
+            content: |-
+              {%- set ns = namespace(rows=[]) %}
+              {%- for e in integration_entities('jura_wifi') | select('match', 'sensor\\.') %}
+              {%- if state_attr(e, 'icon') == 'mdi:coffee-outline' and states(e) | is_number and states(e) | int > 0 %}
+              {%- set ns.rows = ns.rows + [{'n': state_attr(e, 'friendly_name') | regex_replace('^.*?(Bezüge|Brews) ', ''), 'v': states(e) | int}] %}
+              {%- endif %}
+              {%- endfor %}
+              {%- set rows = ns.rows | sort(attribute='v', reverse=true) %}
+              {%- if rows %}
+              {%- set total = rows | sum(attribute='v') %}
+              {%- set top = rows[0].v %}
+              | Drink | | Brews |
+              |:--|:--|--:|
+              {%- for r in rows[:8] %}
+              | {{ r.n }} | {{ '▇' * ([1, (r.v * 12 / top) | round(0, 'ceil') | int] | max) }} | {{ r.v }} ({{ (100 * r.v / total) | round(0) | int }} %) |
+              {%- endfor %}
+              {%- else %}
+              No product counters yet.
+              {%- endif %}
+          - type: heading
+            heading: Maintenance counters
+            heading_style: subtitle
+          - type: entities
+            entities:
+              - entity: sensor.jura_cleaning_count
+                name: Cleanings
+              - entity: sensor.jura_filter_change_count
+                name: Filter changes
+              - entity: sensor.jura_descaling_count
+                name: Descalings
+              - entity: sensor.jura_milk_system_cleaning_count
+                name: Milk system cleanings
+              - entity: sensor.jura_milk_system_rinse_count
+                name: Milk system rinses
+              - entity: sensor.jura_coffee_rinse_count
+                name: Coffee rinses
+      - type: grid
+        cards:
+          - type: heading
+            heading: History
+            icon: mdi:chart-bar
+          - type: statistics-graph
+            title: Brews per day (30 days)
+            entities:
+              - sensor.jura_total_brews
+            stat_types:
+              - change
+            chart_type: bar
+            period: day
+            days_to_show: 30
+            hide_legend: true
+          - type: statistics-graph
+            title: Top drinks per week
+            entities:
+              - entity: sensor.jura_brews_cappuccino
+                name: Cappuccino
+              - entity: sensor.jura_brews_espresso
+                name: Espresso
+              - entity: sensor.jura_brews_coffee
+                name: Coffee
+            stat_types:
+              - change
+            chart_type: bar
+            period: week
+            days_to_show: 84
+          - type: history-graph
+            title: Maintenance % (30 days)
+            hours_to_show: 720
+            entities:
+              - entity: sensor.jura_cleaning
+                name: Cleaning
+              - entity: sensor.jura_filter
+                name: Filter

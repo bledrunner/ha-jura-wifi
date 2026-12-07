@@ -1,0 +1,205 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "JURA WiFi (read-only)",
+        "description": "Enter the IP address of the machine (give it a fixed DHCP lease). To reuse an existing pairing from the jura-connect CLI, fill in connection ID and auth hash. Otherwise leave both empty and pair at the machine in the next step. Close the J.O.E. app first.",
+        "data": {
+          "name": "Name",
+          "host": "IP address",
+          "machine_type": "Machine type (EF code)",
+          "conn_id": "Connection ID (optional)",
+          "auth_hash": "Auth hash (optional)"
+        },
+        "data_description": {
+          "machine_type": "For example EF545 for a Z10. The jura-connect CLI lists all codes with `jura-connect machine-types`."
+        }
+      },
+      "pair": {
+        "title": "Pair at the machine",
+        "description": "Close the J.O.E. app, then press Submit. If the machine shows a \"Connect\" prompt, confirm it with OK within 60 seconds. Some machines accept the pairing without a prompt."
+      }
+    },
+    "error": {
+      "cannot_connect": "Machine not reachable or busy (app open?). Try again in a few minutes.",
+      "invalid_auth": "The machine does not know this pairing (anymore). Leave the fields empty and pair anew.",
+      "pair_failed": "Pairing not confirmed or rejected. Close the app, wait a moment and try again.",
+      "unknown_machine_type": "Unknown EF code. Run `jura-connect machine-types` to list the supported codes."
+    },
+    "abort": {
+      "already_configured": "This machine is already set up.",
+      "reauth_successful": "Paired again."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "cleaning": {
+        "name": "Cleaning",
+        "state_attributes": {
+          "raw_value": {
+            "name": "Raw value"
+          },
+          "displayed": {
+            "name": "Shown on machine"
+          }
+        }
+      },
+      "filter": {
+        "name": "Filter",
+        "state_attributes": {
+          "raw_value": {
+            "name": "Raw value"
+          },
+          "displayed": {
+            "name": "Shown on machine"
+          }
+        }
+      },
+      "descale": {
+        "name": "Descaling",
+        "state_attributes": {
+          "raw_value": {
+            "name": "Raw value"
+          },
+          "displayed": {
+            "name": "Shown on machine"
+          }
+        }
+      },
+      "count_cleaning": {
+        "name": "Cleaning count"
+      },
+      "count_filter_change": {
+        "name": "Filter change count"
+      },
+      "count_descale": {
+        "name": "Descaling count"
+      },
+      "count_cappu_clean": {
+        "name": "Milk system cleaning count"
+      },
+      "count_cappu_rinse": {
+        "name": "Milk system rinse count"
+      },
+      "count_coffee_rinse": {
+        "name": "Coffee rinse count"
+      },
+      "brews_total": {
+        "name": "Total brews"
+      },
+      "messages": {
+        "name": "Messages",
+        "state": {
+          "ok": "OK",
+          "maintenance_due": "Maintenance due",
+          "error": "Error"
+        },
+        "state_attributes": {
+          "errors": {
+            "name": "Errors"
+          },
+          "maintenance": {
+            "name": "Maintenance"
+          },
+          "info": {
+            "name": "Info"
+          },
+          "status_bits": {
+            "name": "Status bits"
+          }
+        }
+      },
+      "last_success": {
+        "name": "Last successful poll",
+        "state_attributes": {
+          "last_attempt": {
+            "name": "Last attempt"
+          },
+          "last_error": {
+            "name": "Last error"
+          }
+        }
+      },
+      "brews_espresso": {
+        "name": "Brews espresso"
+      },
+      "brews_coffee": {
+        "name": "Brews coffee"
+      },
+      "brews_cappuccino": {
+        "name": "Brews cappuccino"
+      },
+      "brews_milkcoffee": {
+        "name": "Brews milk coffee"
+      },
+      "brews_espresso_macchiato": {
+        "name": "Brews espresso macchiato"
+      },
+      "brews_latte_macchiato": {
+        "name": "Brews latte macchiato"
+      },
+      "brews_milk_foam": {
+        "name": "Brews milk foam"
+      },
+      "brews_milk": {
+        "name": "Brews milk"
+      },
+      "brews_pot": {
+        "name": "Brews pot"
+      },
+      "brews_hotwater_portion": {
+        "name": "Brews hot water"
+      },
+      "brews_powderproduct": {
+        "name": "Brews ground coffee"
+      },
+      "brews_2_espressi": {
+        "name": "Brews 2 espressi"
+      },
+      "brews_2_coffee": {
+        "name": "Brews 2 coffees"
+      },
+      "brews_cafe_barista": {
+        "name": "Brews caffè barista"
+      },
+      "brews_barista_lungo": {
+        "name": "Brews lungo barista"
+      },
+      "brews_cortado": {
+        "name": "Brews cortado"
+      },
+      "brews_hotwater_portion_green_tea": {
+        "name": "Brews hot water green tea"
+      },
+      "brews_flat_white": {
+        "name": "Brews flat white"
+      },
+      "brews_espresso_doppio": {
+        "name": "Brews espresso doppio"
+      },
+      "brews_2_cafe_barista": {
+        "name": "Brews 2 caffè barista"
+      },
+      "brews_2_barista_lungo": {
+        "name": "Brews 2 lungo barista"
+      }
+    },
+    "binary_sensor": {
+      "coffee_ready": {
+        "name": "Coffee ready"
+      },
+      "energy_save": {
+        "name": "Energy saving"
+      },
+      "filter_active": {
+        "name": "Filter active"
+      },
+      "error": {
+        "name": "Error"
+      },
+      "maintenance_due": {
+        "name": "Maintenance due"
+      }
+    }
+  }
+}
